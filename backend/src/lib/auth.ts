@@ -53,10 +53,11 @@ export async function createSession(res: Response, userId: number): Promise<void
     expiresAt,
   });
 
+  const isProd = process.env.NODE_ENV === 'production';
   res.cookie(SESSION_COOKIE_NAME, rawToken, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
     path: '/',
     expires: expiresAt,
   });
@@ -71,10 +72,11 @@ export async function destroySession(req: Request, res: Response): Promise<void>
     await db.delete(schema.sessions).where(eq(schema.sessions.tokenHash, tokenHash));
   }
 
+  const isProd = process.env.NODE_ENV === 'production';
   res.clearCookie(SESSION_COOKIE_NAME, {
     httpOnly: true,
-    sameSite: 'lax',
-    secure: process.env.NODE_ENV === 'production',
+    sameSite: isProd ? 'none' : 'lax',
+    secure: isProd,
     path: '/',
   });
 }
