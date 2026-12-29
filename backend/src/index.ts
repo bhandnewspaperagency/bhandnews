@@ -110,7 +110,11 @@ app.use((_req, res) => {
 
 app.use(errorHandler);
 
-app.listen(PORT, () => {
-  console.log(`🚀 BhandNews Backend running at http://localhost:${PORT}`);
-  console.log(`   Allowed frontend origins: ${ALLOWED_ORIGINS.join(', ')}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`🚀 BhandNews Backend running at http://localhost:${PORT}`);
+    console.log(`   Allowed frontend origins: ${ALLOWED_ORIGINS.join(', ')}`);
+  });
+}
+
+export default app;
